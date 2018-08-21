@@ -1,5 +1,6 @@
 Background:
 With password autofill in iOS 12, users can save passwords either on iCloud or any third party password managers. In our case, users with a Firefox account have all their passwords stored on their account. When a user needs to enter account info on an app, password autofill will automatically suggest passwords from Firefox and show a Firefox app extension. 
+
 Apple Beta Documentation: https://developer.apple.com/documentation/security/password_autofill/
 
 Overview:
@@ -16,10 +17,15 @@ Steps to Configure:
 - this includes creating the extension view controller
 2. Implement a Credential List
 - build out extension so it can list most relevant credentials for the associated domain that Autofill provides the extension
-- The extension should prioritize credentials when displayed
+- The extension should prioritize credentials when displayed using the rank parameter
 - Things to include in extension UI: cancel button, display ALL credentials in case user wants to choose a credential from a different domain, add user authentication when credential list is presented
 3. Show Credentials in QuickType Bar
-- 
+- If a suggested username shows up on the bar and the user selects it, AutoFill launches the Firefox extension to ask for the full credentials
+- The Firefox extension needs to look through its database for the full credentials 
+- At this point, the extension should have another UI asking for authentication (Face/Touch ID) **This can be saved for part 2, as AutoFill will perform authentication if our extension doesn't provide any**
+- The extension needs to update its Credential Identity Store (AS Credential Identity Store), and there are many cases that the Credential Identity Store may be deleted
+- Once your app starts saving
+
 
 Other notes to implement:
 - Autofill can only retrieve passwords from Firefox if the user is logged in on the Firefox iOS app, so we may need to implement a prompt for the user to log in
