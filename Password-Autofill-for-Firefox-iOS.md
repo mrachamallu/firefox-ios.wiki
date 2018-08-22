@@ -11,9 +11,9 @@ Overview:
 
      a. User can select to view all saved passwords on an extension UI provided by the Firefox iOS app
 
-           When a credential is selected, the extension hands it back to AutoFill to fill in the info
+     b. When a credential is selected, the extension hands it back to AutoFill to fill in the info
 
-     b. QuickType Bar can give suggestions that automatically fill in the info too
+     c. QuickType Bar can give suggestions that automatically fill in the info too
 3. Firefox can optionally add an authentication like Face/Fingerprint ID
 
 Steps to Configure:
