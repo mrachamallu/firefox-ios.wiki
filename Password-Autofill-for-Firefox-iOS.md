@@ -5,10 +5,14 @@ Apple Beta Documentation: https://developer.apple.com/documentation/security/pas
 
 Overview:
 1. Password Autofill settings in iPhone Settings Settings/Passwords & Accounts/Autofill Passwords
+
      a. add Firefox as an option
 2. QuickType Bar:
+
      a. User can select to view all saved passwords on an extension UI provided by the Firefox iOS app
+
           i. When a credential is selected, the extension hands it back to AutoFill to fill in the info
+
      b. QuickType Bar can give suggestions that automatically fill in the info too
 3. Firefox can optionally add an authentication like Face/Fingerprint ID
 
@@ -23,8 +27,14 @@ Steps to Configure:
 - If a suggested username shows up on the bar and the user selects it, AutoFill launches the Firefox extension to ask for the full credentials
 - The Firefox extension needs to look through its database for the full credentials 
 - At this point, the extension should have another UI asking for authentication (Face/Touch ID) **This can be saved for part 2, as AutoFill will perform authentication if our extension doesn't provide any**
-- The extension needs to update its Credential Identity Store (AS Credential Identity Store), and there are many cases that the Credential Identity Store may be deleted
-- Once your app starts saving
+- The extension needs to constantly update its Credential Identity Store (AS Credential Identity Store), and there are many cases that the Credential Identity Store may be deleted
+4. Allow Users to Configure your Extension in Settings
+- When user enables Firefox extension in settings, we should prompt them to sign in to their Firefox account
+
+Refer to:
+- session on implementing AutoFill Credential Provider Extensions: https://developer.apple.com/videos/play/wwdc2018/721/?time=1339
+- Creating Extensions for iOS and OS X, Part 2 WWDC14
+
 
 
 Other notes to implement:
