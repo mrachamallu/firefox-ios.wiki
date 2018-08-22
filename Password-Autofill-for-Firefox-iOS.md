@@ -32,13 +32,12 @@ Steps to Configure:
 - When user enables Firefox extension in settings, we should prompt them to sign in to their Firefox account
 
 Refer to:
-- session on implementing AutoFill Credential Provider Extensions: https://developer.apple.com/videos/play/wwdc2018/721/?time=1339
+- session on implementing AutoFill Credential Provider Extensions (goes in depth on how to implement from a programming perspective): https://developer.apple.com/videos/play/wwdc2018/721/?time=1339
 - Creating Extensions for iOS and OS X, Part 2 WWDC14
 
 
-
 Other notes to implement:
-- Autofill can only retrieve passwords from Firefox if the user is logged in on the Firefox iOS app, so we may need to implement a prompt for the user to log in
+- Autofill can only retrieve passwords from Firefox if the user is logged in on the Firefox iOS app. If the user selects Firefox in Settings/AutoFill Passwords, the user will be prompted to log in to Firefox the next time they open the Firefox app
 
 
 
